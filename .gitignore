@@ -1,0 +1,11 @@
+# Entorno local de Python; cada integrante lo crea en su propia máquina.
+.venv/
+
+# Artefactos temporales de Python y pruebas.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Resultados generados localmente (conservar solo los que se decidan versionar).
+*.log
