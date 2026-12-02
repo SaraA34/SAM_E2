@@ -153,10 +153,10 @@ class StepOneApp(ttk.Frame):
 
         final = result.final_state
         self.result_text.set(
-            f"Estados finales: Ta={final.air_c:.2f} °C, "
-            f"Tp={final.product_c:.2f} °C, Tw={final.wall_c:.2f} °C.\n"
-            f"Escenario: qc={extraction_w:.2f} W, Te={ambient_c:.2f} °C, "
-            f"duración={duration_s / 3_600.0:.2f} h, dt={dt_s:.2f} s.\n"
+            f"Estados finales: Ta={final.air_c:.6f} °C, "
+            f"Tp={final.product_c:.6f} °C, Tw={final.wall_c:.6f} °C.\n"
+            f"Escenario: qc={extraction_w:.6f} W, Te={ambient_c:.6f} °C, "
+            f"duración={duration_s / 3_600.0:.6f} h, dt={dt_s:.6f} s.\n"
             "La respuesta más lenta de Tp frente a Ta representa la inercia térmica del producto."
         )
 
