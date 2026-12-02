@@ -23,6 +23,19 @@ Desde la raíz del repositorio:
 
 Las pruebas comprueban: equilibrio térmico, calentamiento sin extracción, enfriamiento más intenso al activar extracción, retraso del producto y convergencia. Para la comparación `dt = 1 s` contra `dt = 0.5 s`, se declaró antes de aceptar el resultado una diferencia máxima permitida de 0.05 °C, a lo largo de 6 h sin extracción desde el estado inicial nominal.
 
+## Interfaz gráfica
+
+La interfaz de escritorio usa Tkinter, el tema `sv_ttk` y Matplotlib. Es una visualización del mismo modelo, no una segunda implementación: recoge el estado inicial, `Te`, `qc`, horizonte y paso; llama a `simulate`; y dibuja `Ta`, `Tp` y `Tw`. Los parámetros térmicos se muestran como nominales para mantener el alcance del Paso 1.
+
+Antes de ejecutarla, instalar las dependencias declaradas:
+
+```bash
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/run_step_1_gui.py
+```
+
+Para observar calentamiento, usar el escenario inicial con `qc = 0 W`. Para observar enfriamiento y el retraso de `Tp`, cambiar solamente `qc` a `250 W` y pulsar **Simular**. La interfaz no añade termostato ni modifica `qc` durante la simulación.
+
 ## Lectura de los resultados
 
 - En equilibrio con las tres temperaturas iguales al ambiente y `qc = 0`, cada diferencia de temperatura es cero; el estado debe quedar invariable.
