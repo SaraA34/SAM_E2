@@ -22,6 +22,7 @@ class ThermalParameters:
     gap_w_per_k: float = 3.0
     gwe_w_per_k: float = 0.8
     gs_w_per_k: float = 0.15
+    gd_w_per_k: float = 12.0
 
     def __post_init__(self) -> None:
         if any(value <= 0.0 for value in self.__dict__.values()):
@@ -43,10 +44,11 @@ class ThermalState:
 
 @dataclass(frozen=True)
 class ThermalInput:
-    """Entradas exógenas: extracción térmica (W) y ambiente (°C)."""
+    """Entradas exógenas: extracción térmica (W), ambiente (°C) y puerta."""
 
     extraction_w: float
     ambient_c: float
+    door_open: bool = False
 
     def __post_init__(self) -> None:
         if self.extraction_w < 0.0:
@@ -75,10 +77,10 @@ def thermal_derivatives(
     inputs: ThermalInput,
     parameters: ThermalParameters,
 ) -> ThermalState:
-    """Calcula [dTa/dt, dTp/dt, dTw/dt] en °C/s para puerta cerrada.
+    """Calcula [dTa/dt, dTp/dt, dTw/dt] en °C/s.
 
     Los términos siguen directamente los balances de energía de la separata:
-    Ca*dTa/dt = Gaw*(Tw-Ta) + Gap*(Tp-Ta) + Gs*(Te-Ta) - qc
+    Ca*dTa/dt = Gaw*(Tw-Ta) + Gap*(Tp-Ta) + [Gs + Gd*d(t)]*(Te-Ta) - qc
     Cp*dTp/dt = Gap*(Ta-Tp)
     Cw*dTw/dt = Gwe*(Te-Tw) + Gaw*(Ta-Tw)
     """
@@ -86,11 +88,12 @@ def thermal_derivatives(
     ta, tp, tw = state.air_c, state.product_c, state.wall_c
     qc, te = inputs.extraction_w, inputs.ambient_c
     p = parameters
+    infiltration_w_per_k = p.gs_w_per_k + (p.gd_w_per_k if inputs.door_open else 0.0)
 
     air_rate = (
         p.gaw_w_per_k * (tw - ta)
         + p.gap_w_per_k * (tp - ta)
-        + p.gs_w_per_k * (te - ta)
+        + infiltration_w_per_k * (te - ta)
         - qc
     ) / p.ca_j_per_k
     product_rate = p.gap_w_per_k * (ta - tp) / p.cp_j_per_k
